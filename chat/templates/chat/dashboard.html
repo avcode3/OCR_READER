@@ -1,0 +1,51 @@
+{% extends 'chat/base.html' %}
+
+{% block title %}Dashboard - PDF Chat{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Upload New PDF</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="card-title mb-0">Your Uploaded Files</h5>
+            </div>
+            <div class="card-body">
+                {% if files %}
+                    <ul class="list-group">
+                        {% for file in files %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ file.filename }}</strong><br>
+                                    <small class="text-muted">Uploaded on: {{ file.uploaded_at|date:"M d, Y H:i" }}</small>
+                                </div>
+                                <div>
+                                    <a href="{% url 'chat' file.id %}" class="btn btn-sm btn-outline-primary">Chat with PDF</a>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">You haven't uploaded any files yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
